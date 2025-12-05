@@ -1,5 +1,6 @@
 import Footer from '@/components/shared/footer'
 import Navbar from '@/components/shared/navbar'
+import AuthProvider from '@/providers/auth-provider'
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
@@ -27,9 +28,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <Navbar />
-        <main className="min-h-screen flex flex-col items-center justify-center">{children}</main>
-        <Footer />
+        <AuthProvider>
+          <Navbar />
+          <main className="min-h-screen flex flex-col items-center justify-center">{children}</main>
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   )
