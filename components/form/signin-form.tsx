@@ -1,5 +1,6 @@
 'use client'
 
+import GoogleSignInButton from '@/components/button/google-signin-button'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -76,6 +77,7 @@ const SignInForm = ({ callbackUrl }: Props) => {
         <span className="px-2 text-gray-400">or</span>
         <div className="border-b border-gray-400 w-full"></div>
       </div>
+      <GoogleSignInButton callbackUrl={callbackUrl}>Sign in with Google</GoogleSignInButton>
       <p className="text-center text-sm text-gray-600 mt-2">
         Don&apos;t have an account?&nbsp;
         <Link className="text-blue-600 hover:underline" href="/signup">
