@@ -1,11 +1,23 @@
 'use client'
 
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { UserCircle } from 'lucide-react'
+import { useSession } from 'next-auth/react'
 
 const UserAvatar = () => {
+  const { data: session } = useSession()
+
   return (
     <div>
-      <UserCircle className="mx-auto w-8 h-8" />
+      {session?.user?.image ? (
+        <Avatar className="mx-auto w-8 h-8">
+          <AvatarImage src={session.user.image} alt="user avatar" />
+          <AvatarFallback>CN</AvatarFallback>
+        </Avatar>
+      ) : (
+        <UserCircle className="mx-auto w-8 h-8" />
+      )}
+      <p className="w-full text-center text-xs">{session?.user?.name}</p>
     </div>
   )
 }
