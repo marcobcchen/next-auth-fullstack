@@ -9,7 +9,7 @@ import { redirect } from 'next/navigation'
 interface ProfileType extends Profile {
   picture?: string
 }
-interface signInWithOauthType {
+interface SignInWithOauthType {
   account: Account
   profile: ProfileType
 }
@@ -29,7 +29,7 @@ export async function getUserSession() {
   return { session }
 }
 
-export async function signInWithOauth({ account, profile }: signInWithOauthType) {
+export async function signInWithOauth({ account, profile }: SignInWithOauthType) {
   // console.log('account, profile', account, profile)
 
   connectDB()
