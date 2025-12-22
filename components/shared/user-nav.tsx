@@ -1,3 +1,4 @@
+import SignOutButton from '@/components/button/signout-button'
 import UserAvatar from '@/components/shared/user-avatar'
 import { buttonVariants } from '@/components/ui/button'
 import {
@@ -27,7 +28,9 @@ const UserNav = async () => {
             <DropdownMenuItem>
               <Link href="/profile">Profile</Link>
             </DropdownMenuItem>
-            <DropdownMenuItem>SignOut</DropdownMenuItem>
+            <DropdownMenuItem>
+              <SignOutButton />
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       ) : (
