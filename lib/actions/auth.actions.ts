@@ -14,7 +14,7 @@ interface signInWithOauthType {
   profile: ProfileType
 }
 
-export interface updateUserProfileType {
+export interface UpdateUserProfileType {
   name: string
 }
 
@@ -66,7 +66,7 @@ export async function getUserByEmail({ email }: { email: string }) {
   return { ...user._doc, _id: user._id.toString() }
 }
 
-export async function updateUserProfile({ name }: updateUserProfileType) {
+export async function updateUserProfile({ name }: UpdateUserProfileType) {
   'use server'
 
   // 要先登入才能修改名稱，所以先檢查是否登入

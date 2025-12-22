@@ -11,7 +11,7 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { updateUserProfileType } from '@/lib/actions/auth.actions'
+import { UpdateUserProfileType } from '@/lib/actions/auth.actions'
 import { userUpdateValidation } from '@/lib/validations/auth'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useSession } from 'next-auth/react'
@@ -21,7 +21,7 @@ import { toast } from 'sonner'
 import * as z from 'zod'
 
 interface Props {
-  updateUserProfile: (values: updateUserProfileType) => Promise<{ success?: boolean }>
+  updateUserProfile: (values: UpdateUserProfileType) => Promise<{ success?: boolean }>
 }
 
 const UpdateForm = ({ updateUserProfile }: Props) => {
