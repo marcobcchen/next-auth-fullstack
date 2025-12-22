@@ -41,3 +41,10 @@ export const userSignUpValidation = z
     path: ['confirmPassword'],
     message: 'Passwords do not match',
   })
+
+export const userUpdateValidation = z.object({
+  name: z
+    .string()
+    .min(1, { error: 'Username is required' })
+    .max(50, { error: 'Username must be less than 50 characters' }),
+})

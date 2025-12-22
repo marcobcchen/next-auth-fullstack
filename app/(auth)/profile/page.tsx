@@ -1,11 +1,13 @@
-import { getUserSession } from '@/lib/actions/auth.actions'
+import UpdateForm from '@/components/form/update-form'
+import { getUserSession, updateUserProfile } from '@/lib/actions/auth.actions'
 
 const ProfilePage = async () => {
   const { session } = await getUserSession()
+  // console.log('session', session)
 
   return (
     <div className="w-full">
-      <h1>{`Hi, ${session?.user?.name} Welcome to the Dashboard`}</h1>
+      <UpdateForm updateUserProfile={updateUserProfile} />
     </div>
   )
 }
