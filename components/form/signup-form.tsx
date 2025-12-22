@@ -10,18 +10,22 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import { SignUpWithCredentialsType } from '@/lib/actions/auth.actions'
 import { userSignUpValidation } from '@/lib/validations/auth'
 import { zodResolver } from '@hookform/resolvers/zod'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useFormStatus } from 'react-dom'
 import { useForm } from 'react-hook-form'
+import { toast } from 'sonner'
 import * as z from 'zod'
 
 interface Props {
-  callbackUrl: string
+  signUpWithCredentials: (values: SignUpWithCredentialsType) => Promise<{ success?: boolean }>
 }
 
-const SignUpForm = ({ callbackUrl }: Props) => {
+const SignUpForm = ({ signUpWithCredentials }: Props) => {
+  const router = useRouter()
   const { pending } = useFormStatus()
 
   const form = useForm<z.infer<typeof userSignUpValidation>>({
@@ -34,8 +38,13 @@ const SignUpForm = ({ callbackUrl }: Props) => {
     },
   })
 
-  function onSubmit(values: z.infer<typeof userSignUpValidation>) {
-    console.log(values)
+  async function onSubmit(values: z.infer<typeof userSignUpValidation>) {
+    const res = await signUpWithCredentials(values)
+
+    if (res.success) {
+      toast.success('Sign up successfully!')
+      router.replace('/signin')
+    }
   }
 
   return (

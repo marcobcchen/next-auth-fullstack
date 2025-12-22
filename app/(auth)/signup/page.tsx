@@ -1,4 +1,5 @@
 import SignUpForm from '@/components/form/signup-form'
+import { signUpWithCredentials } from '@/lib/actions/auth.actions'
 
 interface Props {
   searchParams: {
@@ -9,7 +10,7 @@ interface Props {
 const SignUpPage = ({ searchParams }: Props) => {
   return (
     <div className="w-full">
-      <SignUpForm callbackUrl={searchParams.callbackUrl || '/'} />
+      <SignUpForm signUpWithCredentials={signUpWithCredentials} />
     </div>
   )
 }

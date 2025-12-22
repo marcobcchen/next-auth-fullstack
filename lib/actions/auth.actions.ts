@@ -1,6 +1,7 @@
 import User from '@/lib/models/user.model'
 import connectDB from '@/lib/mongodb'
 import { nextAuthOptions } from '@/lib/next-auth-options'
+import bcrypt from 'bcrypt'
 import { Account, Profile } from 'next-auth'
 import { getServerSession } from 'next-auth/next'
 import { redirect } from 'next/navigation'
@@ -15,6 +16,12 @@ interface signInWithOauthType {
 
 export interface updateUserProfileType {
   name: string
+}
+
+export interface SignUpWithCredentialsType {
+  name: string
+  email: string
+  password: string
 }
 
 export async function getUserSession() {
@@ -80,6 +87,36 @@ export async function updateUserProfile({ name }: updateUserProfileType) {
     if (!user) {
       throw new Error('User dose not exist!')
     }
+
+    return { success: true }
+  } catch (error) {
+    redirect(`/error?error=${(error as Error).message}`)
+  }
+}
+
+export async function signUpWithCredentials({ name, email, password }: SignUpWithCredentialsType) {
+  'use server'
+
+  connectDB()
+
+  try {
+    const user = await User.findOne({ email })
+
+    if (user) {
+      throw new Error('User already exist!')
+    }
+
+    const salt = await bcrypt.genSalt(10)
+    const hashPassword = await bcrypt.hash(password, salt)
+
+    const newUser = new User({
+      name,
+      email,
+      password: hashPassword,
+    })
+
+    // console.log('newUser', newUser)
+    await newUser.save()
 
     return { success: true }
   } catch (error) {
