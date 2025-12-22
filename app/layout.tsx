@@ -1,5 +1,6 @@
 import Footer from '@/components/shared/footer'
 import Navbar from '@/components/shared/navbar'
+import { Toaster } from '@/components/ui/sonner'
 import AuthProvider from '@/providers/auth-provider'
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
@@ -32,6 +33,7 @@ export default function RootLayout({
           <Navbar />
           <main className="min-h-screen flex flex-col items-center justify-center">{children}</main>
           <Footer />
+          <Toaster />
         </AuthProvider>
       </body>
     </html>

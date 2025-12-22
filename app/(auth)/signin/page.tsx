@@ -1,16 +1,18 @@
 import SignInForm from '@/components/form/signin-form'
 
 interface Props {
-  searchParams: {
-    callbackUrl: string
-  }
+  searchParams: Promise<{
+    callbackUrl?: string
+  }>
 }
 
-const SignInPage = ({ searchParams }: Props) => {
-  console.log('searchParams', searchParams)
+const SignInPage = async ({ searchParams }: Props) => {
+  const params = await searchParams
+  // console.log('searchParams', params)
+
   return (
     <div className="w-full">
-      <SignInForm callbackUrl={searchParams.callbackUrl || '/'} />
+      <SignInForm callbackUrl={params.callbackUrl || '/'} />
     </div>
   )
 }

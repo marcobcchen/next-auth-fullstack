@@ -1,7 +1,88 @@
+import User from '@/lib/models/user.model'
+import connectDB from '@/lib/mongodb'
 import { nextAuthOptions } from '@/lib/next-auth-options'
+import { Account, Profile } from 'next-auth'
 import { getServerSession } from 'next-auth/next'
+import { redirect } from 'next/navigation'
+
+interface ProfileType extends Profile {
+  picture?: string
+}
+interface signInWithOauthType {
+  account: Account
+  profile: ProfileType
+}
+
+export interface updateUserProfileType {
+  name: string
+}
 
 export async function getUserSession() {
   const session = await getServerSession(nextAuthOptions)
   return { session }
+}
+
+export async function signInWithOauth({ account, profile }: signInWithOauthType) {
+  // console.log('account, profile', account, profile)
+
+  connectDB()
+
+  const user = await User.findOne({ email: profile.email })
+
+  if (user) return true
+
+  const newUser = new User({
+    name: profile.name,
+    email: profile.email,
+    image: profile.picture,
+    provider: account.provider,
+  })
+
+  console.log('newUser', newUser)
+  await newUser.save()
+
+  return true
+}
+
+export async function getUserByEmail({ email }: { email: string }) {
+  connectDB()
+
+  // 連線 DB 後取得 User 資訊但不包含密碼
+  const user = await User.findOne({ email }).select('-password')
+
+  if (!user) {
+    throw new Error('User dose not exist!')
+  }
+
+  // console.log('getUserByEmail user: ', user)
+
+  return { ...user._doc, _id: user._id.toString() }
+}
+
+export async function updateUserProfile({ name }: updateUserProfileType) {
+  'use server'
+
+  // 要先登入才能修改名稱，所以先檢查是否登入
+  const session = await getServerSession(nextAuthOptions)
+  console.log('session', session)
+
+  connectDB()
+
+  try {
+    if (!session) {
+      throw new Error('Unauthorized!')
+    }
+
+    const user = await User.findByIdAndUpdate(session?.user?._id, { name }, { new: true }).select(
+      '-password'
+    )
+
+    if (!user) {
+      throw new Error('User dose not exist!')
+    }
+
+    return { success: true }
+  } catch (error) {
+    redirect(`/error?error=${(error as Error).message}`)
+  }
 }

@@ -24,6 +24,7 @@ interface Props {
 
 const SignInForm = ({ callbackUrl }: Props) => {
   const { pending } = useFormStatus()
+  // console.log('callbackUrl', callbackUrl)
 
   const form = useForm<z.infer<typeof userSignInValidation>>({
     resolver: zodResolver(userSignInValidation),
