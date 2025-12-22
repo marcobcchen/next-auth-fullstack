@@ -13,6 +13,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { userSignInValidation } from '@/lib/validations/auth'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { signIn } from 'next-auth/react'
 import Link from 'next/link'
 import { useFormStatus } from 'react-dom'
 import { useForm } from 'react-hook-form'
@@ -34,8 +35,12 @@ const SignInForm = ({ callbackUrl }: Props) => {
     },
   })
 
-  function onSubmit(values: z.infer<typeof userSignInValidation>) {
-    console.log(values)
+  async function onSubmit(values: z.infer<typeof userSignInValidation>) {
+    await signIn('credentials', {
+      email: values.email,
+      password: values.password,
+      callbackUrl,
+    })
   }
 
   return (

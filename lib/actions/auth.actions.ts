@@ -24,6 +24,11 @@ export interface SignUpWithCredentialsType {
   password: string
 }
 
+interface SignInWithCredentialsType {
+  email: string
+  password: string
+}
+
 export async function getUserSession() {
   const session = await getServerSession(nextAuthOptions)
   return { session }
@@ -45,7 +50,7 @@ export async function signInWithOauth({ account, profile }: SignInWithOauthType)
     provider: account.provider,
   })
 
-  console.log('newUser', newUser)
+  // console.log('newUser', newUser)
   await newUser.save()
 
   return true
@@ -71,7 +76,7 @@ export async function updateUserProfile({ name }: UpdateUserProfileType) {
 
   // 要先登入才能修改名稱，所以先檢查是否登入
   const session = await getServerSession(nextAuthOptions)
-  console.log('session', session)
+  // console.log('session', session)
 
   connectDB()
 
@@ -122,4 +127,22 @@ export async function signUpWithCredentials({ name, email, password }: SignUpWit
   } catch (error) {
     redirect(`/error?error=${(error as Error).message}`)
   }
+}
+
+export async function signInWithCredentials({ email, password }: SignInWithCredentialsType) {
+  connectDB()
+
+  const user = await User.findOne({ email })
+
+  if (!user) {
+    throw new Error('Invalid email or password')
+  }
+
+  const passwordIsValid = await bcrypt.compare(password, user.password)
+
+  if (!passwordIsValid) {
+    throw new Error('Invalid email or password')
+  }
+
+  return { ...user._doc, _id: user._id.toString() }
 }
