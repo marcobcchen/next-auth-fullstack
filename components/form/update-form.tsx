@@ -15,6 +15,7 @@ import { UpdateUserProfileType } from '@/lib/actions/auth.actions'
 import { userUpdateValidation } from '@/lib/validations/auth'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useSession } from 'next-auth/react'
+import Link from 'next/link'
 import { useFormStatus } from 'react-dom'
 import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
@@ -68,6 +69,18 @@ const UpdateForm = ({ updateUserProfile }: Props) => {
           {pending ? 'Submitting...' : 'Update'}
         </Button>
       </form>
+      {data?.user.provider === 'credentials' && (
+        <>
+          <div className="flex items-center justify-center mt-4 mb-8">
+            <div className="border-b border-gray-400 w-full"></div>
+          </div>
+          <p className="text-center text-sm text-gray-600 w-full">
+            <Link className="text-blue-600 hover:underline" href="/change-password">
+              Change Password
+            </Link>
+          </p>
+        </>
+      )}
     </Form>
   )
 }
