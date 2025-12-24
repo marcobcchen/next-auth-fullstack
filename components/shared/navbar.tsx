@@ -1,4 +1,5 @@
 import MainNav from '@/components/shared/main-nav'
+import ModeToggle from '@/components/shared/mode-toggle'
 import UserNav from '@/components/shared/user-nav'
 import { Laugh } from 'lucide-react'
 import Link from 'next/link'
@@ -12,6 +13,7 @@ const Navbar = () => {
         </Link>
         <MainNav />
         <div className="ml-auto flex items-center space-x-4">
+          <ModeToggle />
           <UserNav />
         </div>
       </nav>
