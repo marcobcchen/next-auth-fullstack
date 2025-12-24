@@ -1,20 +1,11 @@
-'use client'
-
-import { Button } from '@/components/ui/button'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { Suspense } from 'react'
+import ErrorClient from './error-client'
 
 const Error = () => {
-  const router = useRouter()
-  const searchParams = useSearchParams()
-  const errMsg = searchParams.get('error')
-
   return (
-    <section>
-      <h1>Errors: {errMsg}</h1>
-      <Button className="w-full mt-2" variant="destructive" onClick={() => router.back()}>
-        Try Again
-      </Button>
-    </section>
+    <Suspense fallback={<section />}>
+      <ErrorClient />
+    </Suspense>
   )
 }
 
